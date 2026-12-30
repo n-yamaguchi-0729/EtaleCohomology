@@ -1,0 +1,561 @@
+COPYRIGHT AND THIRD-PARTY NOTICES
+
+Nyll source and documentation © 2026 Naganori Yamaguchi, except as credited.
+Apache License, Version 2.0. See LICENSE.
+
+This distribution is part of NYLL. It uses Lean, Mathlib and Stacks as
+external dependencies. Their licenses and attribution apply separately.
+https://github.com/leanprover/lean4
+https://github.com/leanprover-community/mathlib4
+https://github.com/n-yamaguchi-0729/Stacks
+
+The following credits preserve source history from the public NYLL snapshot
+https://github.com/n-yamaguchi-0729/NYLL/blob/62bbd45d58434d117905b0afd54fd487db8dd101/NOTICE
+Current proofs and imports may differ. Credits for files that moved or
+left the distribution are marked as historical. Retaining these records
+does not reassign ownership or certify the current build.
+
+pi1
+---
+
+https://github.com/chrisflav/pi1
+License: Apache License, Version 2.0.
+Comparison revision: 5c5c0171efc863ce9990171bdf46d7cb5fd582fb. Original import commit unverified.
+Included-file attribution and exact license:
+Nyll/EtaleFundamentalGroups/Pi1/ATTRIBUTION.md
+Nyll/EtaleFundamentalGroups/Pi1/LICENSE
+
+Current paths with earlier attribution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Nyll/EtaleFundamentalGroups/GeometricFiber/FundamentalGroup.lean
+Role: nyll_extension
+Copyright (c) 2025 Christian Merten. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christian Merten
+
+Anthropic FLT: AbelianVarieties
+-------------------------------
+
+Copyright 2026 Anthropic, PBC.
+License: Apache License, Version 2.0.
+Included-file source mapping: Nyll/AbelianVarieties/ANTHROPIC_FLT_SOURCE.md
+Preserved upstream NOTICE: Nyll/AbelianVarieties/ANTHROPIC_FLT_NOTICE
+Preserved earlier-source attribution: Nyll/AbelianVarieties/ANTHROPIC_FLT_ATTRIBUTION.md
+Earlier copyright holders and authors are not replaced by Anthropic.
+
+Current paths with earlier attribution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Nyll/AbelianVarieties/Basic.lean
+
+Anthropic FLT: AlgebraicCurves
+------------------------------
+
+Copyright 2026 Anthropic, PBC.
+License: Apache License, Version 2.0.
+Included-file source mapping: Nyll/AlgebraicCurves/ANTHROPIC_FLT_SOURCE.md
+Preserved upstream NOTICE: Nyll/AlgebraicCurves/ANTHROPIC_FLT_NOTICE
+Preserved earlier-source attribution: Nyll/AlgebraicCurves/ANTHROPIC_FLT_ATTRIBUTION.md
+Earlier copyright holders and authors are not replaced by Anthropic.
+
+Current paths with earlier attribution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Nyll/AlgebraicCurves/Cohomology/Adelic/Index.lean
+Nyll/AlgebraicCurves/Cohomology/Adelic/Repartitions.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/BaseChange/CoherentBaseChangeFibreH0FamilyIsClosedSetOfLeH0.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/BaseChange/TwoChartCechMumfordBijectiveCokerMapBaseChange.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/BaseChange/TwoChartCechMumfordBijectiveKerMapBaseChange.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/BaseChange/TwoChartCechTwoTermComplexKerMapBaseChangeBijective.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/Comparison/BaseChangeEquiv.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/Comparison/EquivModulesIso.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/Comparison/EquivModulesOrderEmbedding.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/Comparison/FiniteModules.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/Comparison/FiniteToOrderedAffineCoverIff.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/Comparison/FinrankModulesPullbackEq.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/DivisorSections.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/TwoChart/LocallyConstantFibreEulerChar.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/TwoChart/SectionsLinearEquivH0H1.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/TwoChart/SectionsOf.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/TwoChart/TwoAffineCoverCechSectionsOfBaseChangeEquiv.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/TwoChart/TwoAffineCoverFinrankCechDiffBaseChange.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/TwoChart/TwoAffineCoverFinrankKerCechDiffBaseChangeEqOne.lean
+Nyll/AlgebraicCurves/Cohomology/Cech/TwoChart/TwoAffineEulerCharacteristicConstancy.lean
+Nyll/AlgebraicCurves/Cohomology/CechH1ToH1Bijective.lean
+Nyll/AlgebraicCurves/Cohomology/CechH1ToH1MkEqCechH1ToH1Mk.lean
+Nyll/AlgebraicCurves/Cohomology/CechRiemannRochGenusReached.lean
+Nyll/AlgebraicCurves/Cohomology/FiniteH0H1StructureSheafAlgClosed.lean
+Nyll/AlgebraicCurves/Cohomology/FiniteH0H1StructureSheafSmoothProperCurve.lean
+Nyll/AlgebraicCurves/Cohomology/FiniteH1GenusReached.lean
+Nyll/AlgebraicCurves/Cohomology/IndexOfSpecialtyEqFinrankH1.lean
+Nyll/AlgebraicCurves/Cohomology/LinearEquivAdeleSpaceQuotH1.lean
+Nyll/AlgebraicCurves/Cohomology/LinearEquivCechH0CechH1.lean
+Nyll/AlgebraicCurves/Cohomology/LinearEquivCechH0CechH1SectionsOfRangeEqLSpaceOn.lean
+Nyll/AlgebraicCurves/Cohomology/MemAdeleSpaceIffMemRepartitions.lean
+Nyll/AlgebraicCurves/Cohomology/MemPrincipalRepartitionsIffCoeMemGlobalSub.lean
+Nyll/AlgebraicCurves/Cohomology/ModulePresheafIsClosedSetOfLeCechFinrankBaseChangeResidueField.lean
+Nyll/AlgebraicCurves/Cohomology/ModulePresheafProjectiveComplexBaseChangeQuasiIsoCech.lean
+Nyll/AlgebraicCurves/Cohomology/RiemannRoch.lean
+Nyll/AlgebraicCurves/Cohomology/RiemannRoch/Genus/AdelicGenus.lean
+Nyll/AlgebraicCurves/Cohomology/RiemannRoch/Index/AdicValuationSubLeRiemannGenus.lean
+Nyll/AlgebraicCurves/Cohomology/RiemannRoch/Index/RiemannGenusBoundedIndexFinite.lean
+Nyll/AlgebraicCurves/Cohomology/RiemannRoch/Index/RiemannGenusReachedAtEq.lean
+Nyll/AlgebraicCurves/Cohomology/RiemannRoch/Index/StichtenothGenusExists.lean
+Nyll/AlgebraicCurves/Cohomology/RiemannRoch/Spaces/MemRiemannRochSpaceAdicValuationSubLe.lean
+Nyll/AlgebraicCurves/Cohomology/RiemannRoch/Spaces/MulMemLSpaceAdd.lean
+Nyll/AlgebraicCurves/Cohomology/RiemannRoch/Spaces/SectionBounds.lean
+Nyll/AlgebraicCurves/Cohomology/Sheaves/BaseChange/CochainBaseChangeEquiv.lean
+Nyll/AlgebraicCurves/Cohomology/Sheaves/Coherent/CoherentModules.lean
+Nyll/AlgebraicCurves/Cohomology/Sheaves/Coherent/QuasicoherentModules.lean
+Nyll/AlgebraicCurves/Cohomology/Sheaves/Complexes/FlatCochainModules.lean
+Nyll/AlgebraicCurves/Cohomology/Sheaves/EulerCharacteristic/InvertibleIdealEulerCharSectionsOfTensorInvModuleEq.lean
+Nyll/AlgebraicCurves/Cohomology/Sheaves/EulerCharacteristic/OModulePresheafEulerChar.lean
+Nyll/AlgebraicCurves/Cohomology/Sheaves/EulerCharacteristic/RelativeDivisorEulerCharTensorLineBundleEq.lean
+Nyll/AlgebraicCurves/Cohomology/Sheaves/EulerCharacteristic/RelativeDivisorIEqZeroSchemeIdealEulerCharEq.lean
+Nyll/AlgebraicCurves/Cohomology/Sheaves/EulerCharacteristic/RelativeDivisorIEqZeroSchemeIdealEulerCharEqSmoothFibre.lean
+Nyll/AlgebraicCurves/Cohomology/Sheaves/EulerCharacteristic/SheafEulerCharEqAdd.lean
+Nyll/AlgebraicCurves/Differentials/Kaehler/FunctionField.lean
+Nyll/AlgebraicCurves/Differentials/Kaehler/KaehlerRankOneTranscendental.lean
+Nyll/AlgebraicCurves/Differentials/Kaehler/TranscendentalSeparable.lean
+Nyll/AlgebraicCurves/Differentials/Local/Order.lean
+Nyll/AlgebraicCurves/Divisors/ClassGroup/ClassGroup.lean
+Nyll/AlgebraicCurves/Divisors/ClassGroup/PicardDegree.lean
+Nyll/AlgebraicCurves/Divisors/Degree/DegreeArithmetic.lean
+Nyll/AlgebraicCurves/Divisors/Degree/PoleData.lean
+Nyll/AlgebraicCurves/Divisors/Maps/Maps.lean
+Nyll/AlgebraicCurves/Divisors/Norm/PushforwardNormFormulaSeparable.lean
+Nyll/AlgebraicCurves/Divisors/Principal/Canonical.lean
+Nyll/AlgebraicCurves/Divisors/Principal/HasPrincipalDivisorsFiniteDimensional.lean
+Nyll/AlgebraicCurves/Divisors/Principal/HasPrincipalDivisorsTranscendentalSeparable.lean
+Nyll/AlgebraicCurves/Foundations/Algebra/ModuleIsClosedSetOfLeFinrankCohomologyBaseChangeResidueField.lean
+Nyll/AlgebraicCurves/FunctionFields/Constants/ConstantsAreBaseAlgClosed.lean
+Nyll/AlgebraicCurves/FunctionFields/Constants/ConstantsAreBaseIsRational.lean
+Nyll/AlgebraicCurves/FunctionFields/Extensions/CurveFiniteDimensionalAdjoinSimple.lean
+Nyll/AlgebraicCurves/FunctionFields/Extensions/FiniteSimpleExtensions.lean
+Nyll/AlgebraicCurves/FunctionFields/LinearAlgebra/LinearIndependentPowTranscendental.lean
+Nyll/AlgebraicCurves/FunctionFields/NormTrace/RelNormEqPowIsMaximal.lean
+Nyll/AlgebraicCurves/FunctionFields/Rational/InstIsCurveOverRatFunc.lean
+Nyll/AlgebraicCurves/FunctionFields/Rational/SeparableRationalCoordinate.lean
+Nyll/AlgebraicCurves/FunctionFields/Rational/SeparatingRationalPresentation.lean
+Nyll/AlgebraicCurves/FunctionFields/Rational/TranscendenceTowerDegreePoleDivisorEqFinrank.lean
+Nyll/AlgebraicCurves/FunctionFields/Rational/TranscendenceTowerPoleDivisorApply.lean
+Nyll/AlgebraicCurves/FunctionFields/Transcendence/CurveOver.lean
+Nyll/AlgebraicCurves/FunctionFields/Transcendence/CurveSeparatingTranscendental.lean
+Nyll/AlgebraicCurves/FunctionFields/Transcendence/CurveTranscendental.lean
+Nyll/AlgebraicCurves/FunctionFields/Transcendence/CurveTrdegEqOne.lean
+Nyll/AlgebraicCurves/FunctionFields/Transcendence/EssFiniteTypeFunctionField.lean
+Nyll/AlgebraicCurves/FunctionFields/Transcendence/EssFiniteTypeTranscendental.lean
+Nyll/AlgebraicCurves/FunctionFields/Transcendence/IsAlgebraicAdjoinTranscendental.lean
+Nyll/AlgebraicCurves/FunctionFields/Transcendence/SeparatingTranscendental.lean
+Nyll/AlgebraicCurves/Geometry/AbelianSchemes/GroupLaw/Action.lean
+Nyll/AlgebraicCurves/Geometry/AbelianSchemes/GroupLaw/Product.lean
+Nyll/AlgebraicCurves/Geometry/Curves/SmoothProperCurveBase.lean
+Nyll/AlgebraicCurves/Geometry/Curves/SmoothProperCurveFiniteMapData.lean
+Nyll/AlgebraicCurves/Geometry/Descent/FppfGmRepresentable.lean
+Nyll/AlgebraicCurves/Geometry/IsClosedSingletonNeGenericPoint.lean
+Nyll/AlgebraicCurves/Geometry/Picard/AbelJacobi/AbelJacobiFamily.lean
+Nyll/AlgebraicCurves/Geometry/Picard/AbelJacobi/AjFamilyFibreIso.lean
+Nyll/AlgebraicCurves/Geometry/Picard/AlgebraicEquivalence/AlgEquivZeroCut.lean
+Nyll/AlgebraicCurves/Geometry/Picard/AlgebraicEquivalence/AlgEquivZeroGroupCut.lean
+Nyll/AlgebraicCurves/Geometry/Picard/AlgebraicEquivalence/AlgebraicEquivalenceEulerCharSectionsOfTensorEq.lean
+Nyll/AlgebraicCurves/Geometry/Picard/AlgebraicEquivalence/AlgebraicEquivalenceIffEulerCharSectionsOfEq.lean
+Nyll/AlgebraicCurves/Geometry/Picard/AlgebraicEquivalence/AlgebraicEquivalenceIsoPointDifferenceModule.lean
+Nyll/AlgebraicCurves/Geometry/Picard/AlgebraicEquivalence/AlgebraicEquivalenceIsoTensorUnit.lean
+Nyll/AlgebraicCurves/Geometry/Picard/AlgebraicEquivalence/AlgebraicEquivalencePointDifference.lean
+Nyll/AlgebraicCurves/Geometry/Picard/AlgebraicEquivalence/RelativeDivisorAlgebraicEquivalenceTwistModuleFibre.lean
+Nyll/AlgebraicCurves/Geometry/Picard/BaseChange/IsPullbackBaseChangeSnd.lean
+Nyll/AlgebraicCurves/Geometry/Picard/BaseChange/SectionIdeal.lean
+Nyll/AlgebraicCurves/Geometry/Picard/BaseChange/StageHom.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Cohomology/SubsingletonH1FibreSubsingletonH1ResidueFieldChart.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Cohomology/TwoAffineCoverFibreFinrankH0EqFinrankH1Eq.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Cohomology/TwoAffineCoverFibreFinrankH0EqSubsingletonH1Iff.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Cohomology/TwoAffineCoverFibreLinearEquivSectionsOf.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Cohomology/TwoAffineFibreCechRank.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Divisors/InvModuleProdKerGraphTensorModulePowIsoPointDifferenceModule.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Functor/Functor.lean
+Nyll/AlgebraicCurves/Geometry/Picard/GroupLaw/RelativeGroupLawGrpObj.lean
+Nyll/AlgebraicCurves/Geometry/Picard/RelSubPic/BaseChange.lean
+Nyll/AlgebraicCurves/Geometry/Picard/RelSubPic/Group.lean
+Nyll/AlgebraicCurves/Geometry/Picard/RelSubPic/Presheaf.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Representability/Designation.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Representability/Representation.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Representability/SubPicCondition.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Rigidification/InvertibleSectionIdeal.lean
+Nyll/AlgebraicCurves/Geometry/Picard/Theta/ThetaBundle.lean
+Nyll/AlgebraicCurves/Geometry/Projective/ModulesProjectiveSections.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/BaseChange/ProdKerGraphComapMapOnProdOver.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverBaseChangeIsosStructureSheaf.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverFiniteH0SubsingletonH1SectionsOfPushforward.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverFiniteTypeAlgebraOfHom.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverFinrankH0SectionsOfBaseChangeEqSubsingletonH1Iff.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverLinearEquivH1SectionsOf.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverLinearEquivSectionsOf.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverLinearEquivSectionsOfH0.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverPullbackSndSpecMapAlgebraOfHom.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverSectionsOfBaseChangeEquiv.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverSectionsOfUnitEquivStructureSheafSections.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverSubsingletonH1SectionsOfSubsingletonH1.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineCoverToH0Bijective.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineOpenCoverH1BaseChange.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Cohomology/TwoAffineOpenCoverKaehler.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Covers/OrderedAffineCoverComap.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Morphisms/HomInvertibleKerCompEqId.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/RigidifiedLineBundleOfInvertible.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Smooth/SmoothOfRelativeDimensionDVRStalkIsClosed.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Smooth/SmoothOfRelativeDimensionLeTopologicalKrullDim.lean
+Nyll/AlgebraicCurves/Geometry/Schemes/Smooth/ValuationRingStalkSmoothOfRelativeDimensionOne.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/IdealSheafDataMonoWhiskerLeftModuleIota.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/IdealSheafModule.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/IdealSheafModuleMaps.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleCoeffIdealLeIdealZeroSchemeIdealEq.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleComapZeroSchemeIdeal.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleDualIsoModuleZeroSchemeIdeal.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleGenericPointNotMemSupportZeroSchemeIdeal.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealComapOpenCover.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealComapSupportSubsetRange.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealInvertibleComap.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealInvertibleModule.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealIsoPullbackModuleComparison.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealModuleTensorInvModuleIso.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealMulInvModuleIsoTensor.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealMulLeftCancel.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealMulModuleIsoTensor.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealPullbackInvModuleIso.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealTensorIsoMulModule.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIdealZeroSchemeIdealEqSpan.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/InvertibleIsoInvModuleZeroSchemeIdeal.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/SectionZeroScheme.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/UnitRangeEqLSpaceOnZero.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Divisors/ZeroSchemeIdealCompEq.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Invertible/InvertibleFunctionFieldPresentation.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Invertible/InvertibleIsoLocallySurjective.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Invertible/InvertibleRigidify.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Pullback/InvertiblePullbackDual.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Pullback/InvertiblePullbackRigidifyIso.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Pullback/InvertibleRigidifyPullbackTensorIso.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Pullback/IsoUnitPullbackRigSectionIsoUnit.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Pullback/LinearEquivSectionsBaseChange.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Pullback/PullbackFoldrTwistIso.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Pullback/PullbackUnitIsoHomAppPullbackLocalSectionToUnitSection.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Sections/RelativeSectionTwist.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Sections/SurjectiveAppShortExact.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Tensor/InvertibleDual.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Tensor/InvertibleDualTensor.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Tensor/InvertibleIsoEvAppTensorUnit.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Tensor/InvertibleIsoTensorUnitLocalRing.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Tensor/InvertibleTensor.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Tensor/OfUnitSectionSectionDualApp.lean
+Nyll/AlgebraicCurves/Geometry/Sheaves/Tensor/ShortExactKerModuleTensor.lean
+Nyll/AlgebraicCurves/Hilbert/SymmetricPowerData.lean
+Nyll/AlgebraicCurves/Models/Charts/FiniteComplIsOpen.lean
+Nyll/AlgebraicCurves/Models/Charts/IsAffineOpenMemFinsetField.lean
+Nyll/AlgebraicCurves/Models/Construction/Basic.lean
+Nyll/AlgebraicCurves/Models/Construction/CurveIsIntegral.lean
+Nyll/AlgebraicCurves/Models/Construction/OfSmoothProperCurve.lean
+Nyll/AlgebraicCurves/Models/Divisors/CartierGeneratorOrder.lean
+Nyll/AlgebraicCurves/Models/FunctionFields/CurveRingEquivFunctionField.lean
+Nyll/AlgebraicCurves/Models/FunctionFields/RangeAlgebraMapFunctionFieldEqIInf.lean
+Nyll/AlgebraicCurves/Models/LocalGeometry/ClosedPointRangeStalkEq.lean
+Nyll/AlgebraicCurves/Models/LocalGeometry/EqRangeStalkEq.lean
+Nyll/AlgebraicCurves/Models/Points/Places.lean
+Nyll/AlgebraicCurves/Places/Basic.lean
+Nyll/AlgebraicCurves/Places/Degree/IsRationalAlgClosed.lean
+Nyll/AlgebraicCurves/Places/Evaluation/Evaluation.lean
+Nyll/AlgebraicCurves/Places/NormTrace/OrdNormEqSumFiberOverSeparable.lean
+Nyll/AlgebraicCurves/Places/Orders/FiniteSetOfOrdNeZeroFiniteDimensional.lean
+Nyll/AlgebraicCurves/Places/Orders/MinpolyCoefficientOrder.lean
+Nyll/AlgebraicCurves/Places/Orders/OrdEqZeroIsAlgebraic.lean
+Nyll/AlgebraicCurves/Places/Ramification/FiberCenterResidueComparison.lean
+Nyll/AlgebraicCurves/Places/Ramification/LeOrdIffMemPowFiberCenter.lean
+Nyll/AlgebraicCurves/Places/Ramification/RamificationIndexEqRamificationIdxFiberCenter.lean
+Nyll/AlgebraicCurves/Places/Ramification/SumRamificationIndexMulInertiaDeg.lean
+Nyll/AlgebraicCurves/Places/Rational/Basic.lean
+Nyll/AlgebraicCurves/Places/Rational/Classification.lean
+Nyll/AlgebraicCurves/Places/Rational/FiniteOrder.lean
+Nyll/AlgebraicCurves/Places/Rational/Infinity.lean
+Nyll/AlgebraicCurves/Places/Rational/InfinityArithmetic.lean
+Nyll/AlgebraicCurves/Places/Rational/RatFuncDegreeEqZeroEqOrdAlgebraMap.lean
+Nyll/AlgebraicCurves/Places/Rational/RatFuncFiniteDimensionalLSpaceZero.lean
+Nyll/AlgebraicCurves/Places/Rational/RatFuncIndexOfSpecialtyFinite.lean
+Nyll/AlgebraicCurves/Places/Rational/RatFuncStichtenothGenusExists.lean
+Nyll/AlgebraicCurves/Places/Rational/RatFuncStichtenothGenusExistsRatFuncTower.lean
+Nyll/AlgebraicCurves/Places/Residue/FiniteResidueFieldFiniteDimensional.lean
+Nyll/AlgebraicCurves/Places/Restriction/PlacesOfUnionEqUnivSupEqTop.lean
+Nyll/AlgebraicCurves/Places/Restriction/RestrictEq.lean
+Nyll/AlgebraicCurves/Places/RingEquiv.lean
+Nyll/AlgebraicCurves/Places/ValuationRings/BasicValuationSubringFiniteDimensional.lean
+Nyll/AlgebraicCurves/Places/ValuationRings/OrdEqNegLogValuationSubringEq.lean
+Nyll/AlgebraicCurves/Places/ValuationRings/OverDVR.lean
+Nyll/AlgebraicCurves/Places/ValuationRings/RangeStalkEq.lean
+Nyll/AlgebraicCurves/RelativeDivisors/BaseChange/InvertibleRigidifyLineBundleTensorIdealModulePullbackIso.lean
+Nyll/AlgebraicCurves/RelativeDivisors/BaseChange/InvertibleTwistModulePullbackIso.lean
+Nyll/AlgebraicCurves/RelativeDivisors/BaseChange/InvertibleTwistModulePullbackIsoSupportedIn.lean
+Nyll/AlgebraicCurves/RelativeDivisors/BaseChange/PullbackLineBundlePullbackIso.lean
+Nyll/AlgebraicCurves/RelativeDivisors/BaseChange/PullbackOfPoint.lean
+Nyll/AlgebraicCurves/RelativeDivisors/BaseChange/RigidifyLineBundleTensorIdealModulePullbackIsoPullback.lean
+Nyll/AlgebraicCurves/RelativeDivisors/BaseChange/SupportedInComapEq.lean
+Nyll/AlgebraicCurves/RelativeDivisors/BaseChange/TwistModulePullbackIsoPullback.lean
+Nyll/AlgebraicCurves/RelativeDivisors/BaseChange/TwistModulePullbackIsoPullbackSupportedIn.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Cartier/Cartier.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Cartier/IEqProper.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Cartier/IEqZeroSchemeIdealNeZero.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Cartier/IdealProductDivisor.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Cartier/RelEffCartierDiv.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Cartier/RelEffCartierDivRestrict.lean
+Nyll/AlgebraicCurves/RelativeDivisors/LineBundles/InvertibleI.lean
+Nyll/AlgebraicCurves/RelativeDivisors/LineBundles/RelEffCartierDivTwist2.lean
+Nyll/AlgebraicCurves/RelativeDivisors/PointSums/IEqKerGraphOverMul.lean
+Nyll/AlgebraicCurves/RelativeDivisors/PointSums/IEqProdKerGraphAlgClosed.lean
+Nyll/AlgebraicCurves/RelativeDivisors/PointSums/RelEffCartierDivOfPoint.lean
+Nyll/AlgebraicCurves/RelativeDivisors/PointSums/RelEffCartierDivSum.lean
+Nyll/AlgebraicCurves/RelativeDivisors/PointSums/SplittingCover.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Representability/RelEffCartierDivFunctor.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Representability/UniversalData.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Support/InvertibleISupportedIn.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Support/RelEffCartierDivSupportedIn.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Support/SourceOpenRestriction.lean
+Nyll/AlgebraicCurves/RelativeDivisors/Support/SupportedInOfPoint.lean
+
+Anthropic FLT: SchemeTheory
+---------------------------
+
+Copyright 2026 Anthropic, PBC.
+License: Apache License, Version 2.0.
+Included-file source mapping: Nyll/SchemeTheory/ANTHROPIC_FLT_SOURCE.md
+Preserved upstream NOTICE: Nyll/SchemeTheory/ANTHROPIC_FLT_NOTICE
+Preserved earlier-source attribution: Nyll/SchemeTheory/ANTHROPIC_FLT_ATTRIBUTION.md
+Earlier copyright holders and authors are not replaced by Anthropic.
+
+Current paths with earlier attribution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Nyll/SchemeTheory/CategoryTheory/MonoidalClosedIsoEvAppIsoCurryBraidingEv.lean
+Nyll/SchemeTheory/CategoryTheory/SchemeHomOver.lean
+Nyll/SchemeTheory/Cohomology/Cech/ModulePresheafCechFiniteIntegral.lean
+Nyll/SchemeTheory/Cohomology/Cech/ModulePresheafCechFinitePreimage.lean
+Nyll/SchemeTheory/Cohomology/Cech/ModulePresheafCechFiniteProper.lean
+Nyll/SchemeTheory/Cohomology/Cech/ModulePresheafCechFinitePushforward.lean
+Nyll/SchemeTheory/Cohomology/Cech/ModulePresheafCechFiniteUnitClosedImmersionProj.lean
+Nyll/SchemeTheory/Cohomology/Cech/ModulePresheafCechFiniteUnitIsIntegral.lean
+Nyll/SchemeTheory/Cohomology/Cech/OrderedAffineCoverCech.lean
+Nyll/SchemeTheory/Cohomology/Cech/OrderedAffineCoverOf.lean
+Nyll/SchemeTheory/Cohomology/Cech/OrderedAffineCoverOfKerDSuccLeRangeD.lean
+Nyll/SchemeTheory/Cohomology/Cech/ProjSpaceCechGradedModule.lean
+Nyll/SchemeTheory/Cohomology/Cech/ProjSpaceCechGradedModuleHEquivFD.lean
+Nyll/SchemeTheory/Cohomology/Cech/ProjSpaceCechGradedModuleHEquivPi.lean
+Nyll/SchemeTheory/Cohomology/Cech/ProjSpaceCechGradedModulePresentationFiniteH.lean
+Nyll/SchemeTheory/Cohomology/Cech/ProjSpaceCechGradedModulePresentationKerIsFG.lean
+Nyll/SchemeTheory/Cohomology/Cech/ProjSpaceCechTwist.lean
+Nyll/SchemeTheory/Cohomology/Cech/ProjSpaceCechTwistFiniteCohomology.lean
+Nyll/SchemeTheory/Cohomology/Cech/TwoAffineOpenCover.lean
+Nyll/SchemeTheory/Cohomology/Cech/TwoChartCech.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/CoherentBaseChange.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/DoubleComplex.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/ModulePresheafAffSESConnectingHom.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/ModulePresheafBasicOpenSectionsFree.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/ModulePresheafHasDevissageStep.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/ModulePresheafLerayChowSES.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/ModulePresheafLerayCoherentRelHPresheafChow.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/ModulePresheafLerayE2IEquiv.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/ModulePresheafLerayHTotEquiv.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/ModulePresheafLerayHomRelHPresheafZero.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/ModulePresheafLerayQuasicoherentRelHPresheafChow.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/ModulePresheafLeraySupportedInRelHPresheafChow.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/ModulePresheafQuasicoherentIdealPow.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/OModulePresheafCoherence.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/OModulePresheafConstructions.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/OModulePresheafHom.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/OModulePresheafIdealFiltration.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/OModulePresheafLerayBicomplex.lean
+Nyll/SchemeTheory/Cohomology/Sheaves/OModulePresheafLerayDoubleComplex.lean
+Nyll/SchemeTheory/Descent/FGSubalgebra.lean
+Nyll/SchemeTheory/Descent/FgSubalgebraHomPullback.lean
+Nyll/SchemeTheory/Descent/FgSubalgebraProperFlatPullback.lean
+Nyll/SchemeTheory/Descent/FgSubalgebraPullbackFinitePresentation.lean
+Nyll/SchemeTheory/Descent/IsClosedImmersionFgSubalgebraClosedImmersionPullbackMap.lean
+Nyll/SchemeTheory/Descent/IsProperFgSubalgebraProperPullbackSnd.lean
+Nyll/SchemeTheory/Descent/IsSeparatedFgSubalgebra.lean
+Nyll/SchemeTheory/Descent/SmoothFgSubalgebraSmoothPullbackSnd.lean
+Nyll/SchemeTheory/Descent/SubalgebraStages.lean
+Nyll/SchemeTheory/Descent/SubalgebraStagesIsLimitCone.lean
+Nyll/SchemeTheory/Divisors/IsIntegralSubschemeVanishingIdeal.lean
+Nyll/SchemeTheory/FunctionFields/RatFuncAlgEquivApplyXEqMoebius.lean
+Nyll/SchemeTheory/FunctionFields/StructureMorphism.lean
+Nyll/SchemeTheory/GroupSchemes/RelativeGroupLaw/Basic.lean
+Nyll/SchemeTheory/HomologicalAlgebra/DoubleComplexBoundedSpectralSequence.lean
+Nyll/SchemeTheory/HomologicalAlgebra/DoubleComplexHTotEquivMkEqMkSingle.lean
+Nyll/SchemeTheory/HomologicalAlgebra/FiniteDimensionalExactSequences.lean
+Nyll/SchemeTheory/HomologicalAlgebra/ModuleProjectiveComplexQuasiIso.lean
+Nyll/SchemeTheory/HomologicalAlgebra/ModuleQuasiIsoBaseChange.lean
+Nyll/SchemeTheory/HomologicalAlgebra/ModuleTwoTermComplexKerMapBaseChangeBijective.lean
+Nyll/SchemeTheory/LocalGeometry/SmoothStalks.lean
+Nyll/SchemeTheory/Modules/Descent/GlueOfCocycle.lean
+Nyll/SchemeTheory/Modules/EqMulPresentations.lean
+Nyll/SchemeTheory/Modules/Exactness.lean
+Nyll/SchemeTheory/Modules/ExteriorPower/Det.lean
+Nyll/SchemeTheory/Modules/ExteriorPower/PresheafExteriorPower.lean
+Nyll/SchemeTheory/Modules/Frames/FrameBridge.lean
+Nyll/SchemeTheory/Modules/Frames/FrameDescent.lean
+Nyll/SchemeTheory/Modules/Frames/FrameFromTrivialization.lean
+Nyll/SchemeTheory/Modules/Frames/FrameGeneration.lean
+Nyll/SchemeTheory/Modules/Frames/FrameLocality.lean
+Nyll/SchemeTheory/Modules/Frames/FrameTransitions.lean
+Nyll/SchemeTheory/Modules/Frames/Frames.lean
+Nyll/SchemeTheory/Modules/Frames/IsFrameOnPullbackIsoUnit.lean
+Nyll/SchemeTheory/Modules/Frames/IsFrameOnPullbackLocalSection.lean
+Nyll/SchemeTheory/Modules/Frames/IsFrameOnUniqueIhomEvalEq.lean
+Nyll/SchemeTheory/Modules/Frames/IsoAppEqIsFrameOn.lean
+Nyll/SchemeTheory/Modules/Frames/LocallyFreeBasis.lean
+Nyll/SchemeTheory/Modules/Frames/PullbackFrame.lean
+Nyll/SchemeTheory/Modules/Functoriality/AffinePullbackSections.lean
+Nyll/SchemeTheory/Modules/Functoriality/AffineSectionsBaseChange.lean
+Nyll/SchemeTheory/Modules/Functoriality/BaseChangeHom.lean
+Nyll/SchemeTheory/Modules/Functoriality/BaseChangeIsomorphism.lean
+Nyll/SchemeTheory/Modules/Functoriality/IsoPullbackMapProjectionMorphismIff.lean
+Nyll/SchemeTheory/Modules/Functoriality/IsoPullbackPullback.lean
+Nyll/SchemeTheory/Modules/Functoriality/ProjectionMorphism.lean
+Nyll/SchemeTheory/Modules/Functoriality/PullbackLocalSection.lean
+Nyll/SchemeTheory/Modules/Functoriality/PullbackUnitComposition.lean
+Nyll/SchemeTheory/Modules/InternalHomSheaf.lean
+Nyll/SchemeTheory/Modules/Invertible/Field.lean
+Nyll/SchemeTheory/Modules/Invertible/Invertible.lean
+Nyll/SchemeTheory/Modules/Invertible/Rigidify.lean
+Nyll/SchemeTheory/Modules/IsoAppEqISupEqTop.lean
+Nyll/SchemeTheory/Modules/LocalMorphisms.lean
+Nyll/SchemeTheory/Modules/Localization/AbelianSectionLocalization.lean
+Nyll/SchemeTheory/Modules/OpenImmersionUnit.lean
+Nyll/SchemeTheory/Modules/PresheafInternalHom.lean
+Nyll/SchemeTheory/Modules/ProjectivePresentation/ProjectivePresentation.lean
+Nyll/SchemeTheory/Modules/ProjectivePresentation/ProjectivePresentationCharts.lean
+Nyll/SchemeTheory/Modules/ProjectivePresentation/ProjectivePresentationIso.lean
+Nyll/SchemeTheory/Modules/Quasicoherent/IsoBaseChangeSectionsIsoFromTildeGamma.lean
+Nyll/SchemeTheory/Modules/Quasicoherent/TildeLocalization.lean
+Nyll/SchemeTheory/Modules/Quasicoherent/TildePullback.lean
+Nyll/SchemeTheory/Modules/Sections/BidualEvaluation.lean
+Nyll/SchemeTheory/Modules/Sections/FiniteSectionsLocallyTrivial.lean
+Nyll/SchemeTheory/Modules/Sections/IhomSections.lean
+Nyll/SchemeTheory/Modules/Sections/RankAtStalkSectionsEqOne.lean
+Nyll/SchemeTheory/Modules/Sections/SectionsAlgebra.lean
+Nyll/SchemeTheory/Modules/Sections/SectionsGluing.lean
+Nyll/SchemeTheory/Modules/Tensor/Monoidal.lean
+Nyll/SchemeTheory/Modules/Tensor/PresheafPullbackMonoidal.lean
+Nyll/SchemeTheory/Modules/Tensor/PullbackMonoidal.lean
+Nyll/SchemeTheory/Modules/Tensor/PullbackTensorObjIsoHomAppPullbackLocalSection.lean
+Nyll/SchemeTheory/Modules/Tensor/PullbackTensorUnitObjIsoHomAppPullbackLocalSectionUnitSection.lean
+Nyll/SchemeTheory/Modules/Tensor/PushforwardUnitTensorIsoPushforwardPullback.lean
+Nyll/SchemeTheory/Modules/Tensor/SheafificationMonoidal.lean
+Nyll/SchemeTheory/Modules/Tensor/TensorFrames.lean
+Nyll/SchemeTheory/Modules/Tensor/TensorPowerComparison.lean
+Nyll/SchemeTheory/Modules/Tensor/TensorPowers.lean
+Nyll/SchemeTheory/Modules/Tensor/TensorSectionNaturality.lean
+Nyll/SchemeTheory/Modules/Tensor/TensorSectionRightUnitor.lean
+Nyll/SchemeTheory/Modules/Tensor/TensorSectionSheafification.lean
+Nyll/SchemeTheory/Modules/Tensor/TensorSections.lean
+Nyll/SchemeTheory/Morphisms/ChowDatum.lean
+Nyll/SchemeTheory/Morphisms/ChowDatumProj.lean
+Nyll/SchemeTheory/Morphisms/GeometricallyIntegralAlgClosed.lean
+Nyll/SchemeTheory/Morphisms/ProperBirationalSeparated.lean
+Nyll/SchemeTheory/Morphisms/ProperGlobalSectionsFinite.lean
+Nyll/SchemeTheory/Morphisms/SmoothDimensionCharts.lean
+Nyll/SchemeTheory/Morphisms/SmoothRelativeDimension.lean
+Nyll/SchemeTheory/ProjectiveSpace/AwayRatio.lean
+Nyll/SchemeTheory/ProjectiveSpace/BaseChange.lean
+Nyll/SchemeTheory/ProjectiveSpace/Basic.lean
+Nyll/SchemeTheory/ProjectiveSpace/Cover.lean
+Nyll/SchemeTheory/RingTheory/AdicCompletion/FiniteModules.lean
+Nyll/SchemeTheory/RingTheory/Dimension/IdealHeightAddKrullDimensionQuotientEqKrullDimension.lean
+Nyll/SchemeTheory/RingTheory/Dimension/SubalgebraNoetherianDimensionLEOne.lean
+Nyll/SchemeTheory/RingTheory/Etale/EtaleSplitting.lean
+Nyll/SchemeTheory/RingTheory/FinitePresentation/AlgebraTensorFgSubalgebraSurjectiveMap.lean
+Nyll/SchemeTheory/RingTheory/Flat/ModuleFlatBijectiveKerBaseChangeHomHomologyBaseChangeLinearEquiv.lean
+Nyll/SchemeTheory/RingTheory/Henselian/CompleteOrthogonalIdempotentsLocalRingQuotient.lean
+Nyll/SchemeTheory/RingTheory/Henselian/ModuleFinite.lean
+Nyll/SchemeTheory/RingTheory/LinearAlgebra/LinearMapKerLinearEquivQuotientLinearEquiv.lean
+Nyll/SchemeTheory/RingTheory/Localization/InertiaDegree.lean
+Nyll/SchemeTheory/RingTheory/Localization/LocalAlgebra.lean
+Nyll/SchemeTheory/RingTheory/MumfordTruncation.lean
+Nyll/SchemeTheory/RingTheory/Polynomial/MvPolynomialHomogeneous.lean
+Nyll/SchemeTheory/RingTheory/RegularLocal/QuotientRegular.lean
+Nyll/SchemeTheory/RingTheory/RegularLocal/RegularLocalDomain.lean
+Nyll/SchemeTheory/RingTheory/TwoChartCechGrothendieckComplex.lean
+Nyll/SchemeTheory/Sheaves/IdealHom.lean
+Nyll/SchemeTheory/Sheaves/IdealSheafComap.lean
+Nyll/SchemeTheory/Sheaves/IdealSheafModule.lean
+
+Anthropic FLT: ValuedFieldTheory
+--------------------------------
+
+Copyright 2026 Anthropic, PBC.
+License: Apache License, Version 2.0.
+Included-file source mapping: Nyll/ValuedFieldTheory/ANTHROPIC_FLT_SOURCE.md
+Preserved upstream NOTICE: Nyll/ValuedFieldTheory/ANTHROPIC_FLT_NOTICE
+Preserved earlier-source attribution: Nyll/ValuedFieldTheory/ANTHROPIC_FLT_ATTRIBUTION.md
+Earlier copyright holders and authors are not replaced by Anthropic.
+
+Current paths with earlier attribution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Nyll/ValuedFieldTheory/Valuation/DiscreteValuationField/AlgebraStandardSmoothDVRLocalizationAtPrime.lean
+Nyll/ValuedFieldTheory/Valuation/Subring/Discrete/DVRAlgebraMapMemFinite.lean
+Nyll/ValuedFieldTheory/Valuation/Subring/Discrete/EqValuationSubringAtPrime.lean
+Nyll/ValuedFieldTheory/Valuation/Subring/Discrete/IsPrincipalIdealRing.lean
+Nyll/ValuedFieldTheory/Valuation/Subring/Integral/IntegralCriterion.lean
+Nyll/ValuedFieldTheory/Valuation/Subring/Ramification/FinsumRamificationIdxMulInertiaDegEqFinrank.lean
+
+Additional source-specific credits
+----------------------------------
+
+Current paths with earlier attribution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Nyll/EtaleCohomology/Sites/EtaleSlice.lean
+Copyright (c) 2019 Johan Commelin. All rights reserved.
+Copyright (c) 2026 Naganori Yamaguchi (https://github.com/n-yamaguchi-0729). All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Johan Commelin, Bhavik Mehta,
+  Naganori Yamaguchi (assisted by OpenAI Codex)
+
+Nyll/EtaleCohomology/Sites/SectionImageGluing.lean
+Copyright (c) 2024 Joël Riou. All rights reserved.
+Copyright (c) 2026 Naganori Yamaguchi (https://github.com/n-yamaguchi-0729). All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joël Riou, Naganori Yamaguchi (assisted by OpenAI Codex)
+
+Nyll/EtaleFundamentalGroups/GenericTensor/FilteredColimit/CategoricalPushout.lean
+Copyright (c) 2026 Naganori Yamaguchi. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Naganori Yamaguchi (assisted by OpenAI Codex)
+https://github.com/n-yamaguchi-0729
+
+Uses the pushout adjunction and symmetry API from Mathlib.
+Mathlib/CategoryTheory/Comma/Over/Pullback.lean is Copyright (c) 2021
+Bhavik Mehta; authors Bhavik Mehta and Andrew Yang; Apache 2.0.
+
+Nyll/EtaleFundamentalGroups/StrictHenselian/PointedEtaleNeighborhoods.lean
+Copyright (c) 2026 Joël Riou. All rights reserved.
+Copyright (c) 2026 Naganori Yamaguchi (https://github.com/n-yamaguchi-0729). All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christian Merten, Joël Riou
+
+The initially-small argument is extracted from Mathlib/AlgebraicGeometry/Sites/EtalePoint.lean
+at https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/AlgebraicGeometry/Sites/EtalePoint.lean.
+The bottom-topology point and arbitrary-field generalization are by
+Naganori Yamaguchi (assisted by OpenAI Codex).
+
+Nyll/SchemeTheory/CategoryTheory/OverPullbackLeft.lean
+Copyright (c) 2026 Naganori Yamaguchi. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Naganori Yamaguchi (assisted by OpenAI Codex)
+https://github.com/n-yamaguchi-0729
+
+This native left-leg version uses Mathlib's Limits.pullback.map, pullbackSymmetry,
+and Over.pullback APIs. Mathlib's Over/Pullback.lean is Copyright (c) 2021
+Bhavik Mehta; authors Bhavik Mehta and Andrew Yang; Apache 2.0.
+Pinned source:
+https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/CategoryTheory/Comma/Over/Pullback.lean
+
+Nyll/SchemeTheory/Sheaves/OverExtension.lean
+Copyright (c) 2026 Naganori Yamaguchi (https://github.com/n-yamaguchi-0729).
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI Codex
