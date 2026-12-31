@@ -14,6 +14,11 @@ import urllib.request
 REPO = 'n-yamaguchi-0729/EtaleCohomology'
 BUILD = 'b6d8463c34dceaf167f960ef4be9c5dc55095b73'
 RUN = 52711093591
+PRIOR_RUN = 52754391730
+PRIOR_HEAD = '5d0eca38651e0b298124b7a79ab21308719f7f06'
+SAVED_JOB = 163457456945
+LOST_JOB = 163628319430
+SAVED_CONFIG = 'cc82315a83baf28496b311a9b67d25677e624cce65c36c6ad169c710b01fc944'
 PLAN = '6bf1b21cc0c1548407bd4eb4857184b9bd460e42b251bb6c7663f9a39fb85e0a'
 V = Path('.github/scripts/publication/verification')
 TEMP = Path(os.getenv('RUNNER_TEMP', '/tmp'))
@@ -28,7 +33,8 @@ def require(ok, msg):
 
 
 def get(path, raw=False):
-    url = 'https://api.github.com/repos/' + REPO + '/actions/' + path
+    base = 'https://api.github.com/repos/' + REPO + '/'
+    url = base + (path if path == f'check-runs/{LOST_JOB}/annotations' else 'actions/' + path)
     for attempt in range(4):
         req = urllib.request.Request(url, headers={'User-Agent': 'NYLL-checkpoint'})
         req.add_unredirected_header('Authorization', 'Bearer ' + os.environ['GH_TOKEN'])
@@ -46,6 +52,46 @@ def plan_guard():
     require(p.pop('commit') == os.environ['GITHUB_SHA'], 'Checkout mismatch')
     fingerprint = hashlib.sha256(json.dumps(p, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     require(fingerprint == PLAN, 'Inputs, entry points or scope coverage differ from the original main run')
+
+
+def interrupted_parent():
+    """Only this closed archive failure may resume at the last durable checkpoint."""
+    parent = get(f'runs/{PRIOR_RUN}')
+    require(parent['id'] == PRIOR_RUN and parent['head_sha'] == PRIOR_HEAD
+            and parent['repository']['full_name'] == parent['head_repository']['full_name'] == REPO
+            and parent['head_branch'] == 'main' and parent['event'] == 'workflow_dispatch'
+            and parent['name'] == 'Continue from checkpoint'
+            and parent['path'] == '.github/workflows/resume-proofs.yml'
+            and parent['run_attempt'] == 3 and parent['status'] == 'completed'
+            and parent['conclusion'] == 'failure', 'Previous continuation changed')
+    data = get(f'runs/{PRIOR_RUN}/attempts/3/jobs?per_page=100')
+    jobs = data['jobs']
+    require(len(jobs) == data['total_count'] and all(
+        j['run_id'] == PRIOR_RUN and j['run_attempt'] == 3 and j['head_sha'] == PRIOR_HEAD
+        and j['status'] == 'completed' for j in jobs), 'Previous attempt not closed')
+    builds = [j for j in jobs if j['name'] == 'verify / build']
+    require(len(builds) == 1 and builds[0]['id'] == LOST_JOB and builds[0]['conclusion'] == 'failure'
+            and [j['conclusion'] for j in jobs if j['name'] == 'verify / audit'] == ['success'],
+            'Only the interrupted build can be recovered')
+    steps = {s['name']: s for s in builds[0]['steps']}
+    require(steps['Build all sources and recheck their traces']['conclusion'] == 'success'
+            and steps['Keep progress after a timeout or failure']['conclusion'] == 'skipped'
+            and steps['Bundle the checked build']['status'] == 'in_progress',
+            'Unexpected build or archive status')
+    notes = get(f'check-runs/{LOST_JOB}/annotations')
+    require(any(a['annotation_level'] == 'failure' and 'No space left on device' in a['message']
+                for a in notes), 'No evidence of runner disk exhaustion')
+    artifacts = get(f'runs/{PRIOR_RUN}/artifacts?per_page=100')
+    require(len(artifacts['artifacts']) == artifacts['total_count']
+            and not any(a['name'] == 'lean-objects' for a in artifacts['artifacts'])
+            and any(a['name'] == 'build-logs-3' and a['id'] == 18295680785
+                    for a in artifacts['artifacts']), 'Unexpected prior build artifacts')
+    prefix = f'nyll437-{SAVED_CONFIG}-{PRIOR_HEAD}-{PRIOR_RUN}-'
+    rows = get('caches?ref=refs%2Fheads%2Fmain&key=' + prefix)
+    keys = [c['key'] for c in rows['actions_caches']]
+    require(len(keys) == rows['total_count'] and keys.count(prefix + '2') == 1
+            and set(keys) <= {prefix + '1', prefix + '2'}, 'Unexpected saved attempt')
+    return PRIOR_RUN, 2, PRIOR_HEAD
 
 
 def checkpoint():
@@ -72,11 +118,16 @@ def checkpoint():
     require(any(j['name'] == 'verify / audit' and j['conclusion'] == 'success' for j in oldjobs)
             and any(j['name'] == 'verify / build' and j['conclusion'] == 'failure' for j in oldjobs),
             'Original audit did not pass, or original build did not fail')
-    oldrun, prev, head = (RUN, 1, BUILD) if attempt == 1 else (run, attempt - 1, current)
+    require(env['GITHUB_EVENT_NAME'] == 'workflow_dispatch' and env['CONFIG_HASH'] == SAVED_CONFIG
+            and current != PRIOR_HEAD and run not in (PRIOR_RUN, RUN) and attempt >= 1,
+            'Only the dedicated main continuation may restore these inputs')
+    oldrun, prev, head = interrupted_parent() if attempt == 1 else (run, attempt - 1, current)
     jobs = get(f'runs/{oldrun}/attempts/{prev}/jobs?per_page=100')['jobs']
     failed = [j for j in jobs if j['name'] == 'verify / build' and j['conclusion'] == 'failure']
     require(len(failed) == 1 and failed[0]['head_sha'] == head, 'No interrupted build in this attempt')
     job = failed[0]
+    require(job['run_attempt'] == prev and job['run_id'] == oldrun and job['status'] == 'completed'
+            and (attempt > 1 or job['id'] == SAVED_JOB), 'Wrong saved attempt')
     steps = {s['name']: s['conclusion'] for s in job['steps']}
     require(steps.get('Build all sources and recheck their traces') == 'failure'
             and steps.get('Keep progress after a timeout or failure') == 'success',
@@ -90,6 +141,10 @@ def checkpoint():
     rows = get('caches?ref=refs%2Fheads%2Fmain&key=' + key)['actions_caches']
     matches = [c for c in rows if c['key'] == key and c['ref'] == 'refs/heads/main' and c['size_in_bytes'] > 0]
     require(len(matches) == 1, 'Exact checkpoint missing or evicted')
+    if attempt == 1:
+        require(matches[0]['id'] == 13000584688 and matches[0]['size_in_bytes'] == 6574194029
+                and 'Reused all 16389 previous objects without changes' in log,
+                'Unexpected original checkpoint or previous objects changed')
     print('Exact saved checkpoint', key, matches[0]['size_in_bytes'], flush=True)
     with open(env['GITHUB_OUTPUT'], 'a') as f:
         print('key=' + key, file=f)
@@ -99,6 +154,8 @@ def restored():
     roots = [Path('.lake/build/lib/lean'), Path('.lake/packages/Stacks/.lake/build/lib/lean')]
     completed = [p for root in roots for p in root.rglob('*.olean') if p.with_suffix('.trace').is_file()]
     require(completed, 'No completed modules in the saved checkpoint; refusing a clean build')
+    if os.getenv('GITHUB_RUN_ATTEMPT') == '1':
+        require(len(completed) == 19983, 'Incomplete restored object set')
     print('Restored modules with traces:', len(completed), flush=True)
     Path('tmp').mkdir(exist_ok=True)
     Path('tmp/restored.json').write_text(json.dumps({str(p): p.stat().st_mtime_ns for p in completed}))
@@ -109,6 +166,22 @@ def unchanged():
     changed = [p for p, stamp in before.items() if not Path(p).is_file() or Path(p).stat().st_mtime_ns != stamp]
     require(not changed, 'Previously completed objects changed: ' + repr(changed[:4]))
     print('Reused all', len(before), 'previous objects without changes')
+
+
+def release_mathlib():
+    """Free only this hosted job's disposable dependency output after compilation."""
+    import shutil
+    root = Path.cwd()
+    cache = root / '.lake/packages/mathlib/.lake/build'
+    require(os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
+            and os.environ.get('GITHUB_REPOSITORY') == REPO
+            and root == Path(os.environ['GITHUB_WORKSPACE']).resolve()
+            and cache.resolve(strict=True) == cache and cache.is_dir()
+            and not cache.is_mount() and shutil.rmtree.avoids_symlink_attacks,
+            'Unsafe dependency output path')
+    for output in (root / '.lake/build', root / '.lake/packages/Stacks/.lake/build'):
+        require(output.resolve(strict=True) == output and output.is_dir(), 'Unexpected object path')
+    shutil.rmtree(cache)
 
 
 def snapshot():
@@ -216,7 +289,7 @@ def run_isolated():
 
 if __name__ == '__main__':
     operations = {'checkpoint': checkpoint, 'plan': plan_guard, 'restored': restored,
-                  'unchanged': unchanged, 'isolate': run_isolated, 'verify': verify}
+                  'unchanged': unchanged, 'isolate': run_isolated, 'verify': verify, 'release-mathlib': release_mathlib}
     if len(sys.argv) != 2 or sys.argv[1] not in operations:
         raise SystemExit('Expected a checkpoint or proof verification operation')
     sys.exit(operations[sys.argv[1]]())
