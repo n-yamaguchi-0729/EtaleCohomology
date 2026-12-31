@@ -1,0 +1,128 @@
+name: Exact Etale proof recovery pilot
+on:
+  push:
+    branches: ['ci/etale-replay-recovery']
+    paths: ['.github/workflows/recover-etale-proof.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: etale-exact-proof-recovery-52884385951
+  cancel-in-progress: false
+env:
+  V: .github/scripts/publication/verification
+  LEAN_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  RUST_BACKTRACE: '1'
+jobs:
+  check:
+    name: 'Full verification ${{ matrix.shard }}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: ['check-04']
+    env:
+      GROUP_NAME: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 4db3b059a9aecd858f0888156d2d8af5d05c016c
+          persist-credentials: false
+      - name: Prepare hosted runner for large import graphs
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          if (( $(sysctl -n vm.max_map_count) < 1048576 )); then sudo sysctl -w vm.max_map_count=1048576; fi
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          sudo rm -rf -- /usr/lib/jvm /opt/google/chrome /opt/microsoft/msedge /usr/share/miniconda /usr/local/share/powershell /usr/local/share/chromium
+          df -ih .
+          echo "MATHLIB_CACHE_DIR=$RUNNER_TEMP/mathlib-downloads" >> "$GITHUB_ENV"
+          free -h
+          df -h .
+      - uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Resolve locked dependencies
+        run: |
+          set -euo pipefail
+          lake env true
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          python3 "$V/check_release.py" packages
+          df -h .
+      - name: Confirm exact original artifact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          url = 'https://api.github.com/repos/n-yamaguchi-0729/EtaleCohomology/actions/artifacts/18307477686'
+          request = urllib.request.Request(url, headers={'Authorization': 'Bearer '+os.environ['GH_TOKEN'], 'User-Agent': 'Exact-proof-recovery'})
+          with urllib.request.urlopen(request) as response:
+              a = json.load(response)
+          assert a['id'] == 18307477686 and a['name'] == 'lean-objects' and not a['expired']
+          assert a['digest'] == 'sha256:acf01ef168397fd0160bb0c296a4101c92a587b9e8d54cb576583b9446c56491'
+          assert a['size_in_bytes'] == 7235750105
+          assert a['workflow_run']['id'] == 52884385951 and a['workflow_run']['head_sha'] == '4db3b059a9aecd858f0888156d2d8af5d05c016c'
+          PY
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: lean-objects
+          run-id: '52884385951'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/bundle
+      - name: Check archive and recover the full build
+        run: |
+          set -euo pipefail
+          (cd "$RUNNER_TEMP/bundle" && sha256sum -c objects.sha256)
+          tar --zstd -xf "$RUNNER_TEMP/bundle/objects.tar.zst"
+          rm -- "$RUNNER_TEMP/bundle/objects.tar.zst"
+          df -h . && df -ih .
+          lake exe cache get Mathlib
+          lake exe cache clean!
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          python3 "$V/check_release.py" packages
+          df -h .
+          python3 "$V/check_release.py" plan
+          python3 "$V/setup_tools.py" --checkouts "$RUNNER_TEMP/tools" --output tmp/setup
+      - name: Require strict inventory, export coverage, NanoDa and official Lean replay
+        run: |
+          set -euo pipefail
+          ulimit -s 65536
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          free_mib=$(df -Pm "$RUNNER_TEMP" | awk 'END {print $4}')
+          size=$((free_mib - 4096))
+          if (( size < 4096 )); then echo 'Insufficient space for additional swap; refusing identical retry'; exit 1; fi
+          if (( size > 16384 )); then size=16384; fi
+          if (( size >= 1024 && $(awk '/^SwapTotal:/ {print $2}' /proc/meminfo) < 16777216 )); then
+            swapfile="$RUNNER_TEMP/proof.swap"
+            sudo install -m 600 /dev/null "$swapfile"
+            sudo fallocate -l "${size}M" "$swapfile"
+            sudo mkswap "$swapfile"
+            sudo swapon "$swapfile"
+          fi
+          df -h . && free -h
+          test "$(awk '/^SwapTotal:/ {print $2}' /proc/meminfo)" -ge 7340032
+          python3 .github/scripts/resume_proofs.py isolate
+      - name: Preserve resource measurements
+        if: always()
+        run: |
+          if [[ -f tmp/resources.log && -d tmp/checks ]]; then cp tmp/resources.log tmp/checks/; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: ${{ matrix.shard }}
+          overwrite: true
+          path: |
+            tmp/checks/*.json
+            tmp/checks/*.log
+          if-no-files-found: error
+          retention-days: 14
+
