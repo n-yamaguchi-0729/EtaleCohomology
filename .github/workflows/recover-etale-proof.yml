@@ -15,6 +15,7 @@ env:
   PYTHONDONTWRITEBYTECODE: '1'
   RUST_BACKTRACE: '1'
 jobs:
+  # Retain the original strict verifier and pinned build artifacts.
   check:
     name: 'Full verification ${{ matrix.shard }}'
     runs-on: ubuntu-24.04
