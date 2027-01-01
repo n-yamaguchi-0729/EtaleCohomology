@@ -1,0 +1,154 @@
+name: Recover interrupted checks
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  checks: read
+  contents: read
+
+concurrency:
+  group: recover-etale-4db3b059a9aecd858f0888156d2d8af5d05c016c
+  cancel-in-progress: false
+
+env:
+  V: .github/scripts/publication/verification
+  LEAN_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  RUST_BACKTRACE: '1'
+  BUILD_COMMIT: '4db3b059a9aecd858f0888156d2d8af5d05c016c'
+
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/main'
+    name: Recover ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [check-01, check-02, check-03, check-04]
+    env:
+      GROUP_NAME: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 16
+          persist-credentials: false
+      - name: Use the exact sources of the original artifact
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA 4db3b059a9aecd858f0888156d2d8af5d05c016c"
+          printf '%s  %s\n' 9f42a9b3a48cc04917ee4fccbd873b621dc889847ee82cfa366759ddaa2b6487 .github/scripts/recover_checks.py | sha256sum -c -
+          test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/scripts/recover_checks.py .github/workflows/recover-checks.yml)"
+          git merge-base --is-ancestor "$BUILD_COMMIT" HEAD
+          git diff --exit-code "$BUILD_COMMIT" HEAD -- '*.lean' lean-toolchain lakefile.toml lake-manifest.json "$V" .github/scripts/proof-manifest-config.json
+          cp .github/scripts/recover_checks.py "$RUNNER_TEMP/"
+          git checkout --detach "$BUILD_COMMIT"
+          python3 "$V/check_release.py" plan
+      - name: Prepare hosted runner for large import graphs
+        if: matrix.shard == 'check-01' || matrix.shard == 'check-03' || matrix.shard == 'check-04'
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          if (( $(sysctl -n vm.max_map_count) < 1048576 )); then sudo sysctl -w vm.max_map_count=1048576; fi
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          sudo rm -rf -- /usr/lib/jvm /opt/google/chrome /opt/microsoft/msedge /usr/share/miniconda /usr/local/share/powershell /usr/local/share/chromium
+          sudo rm -rf -- /opt/hostedtoolcache/go /opt/hostedtoolcache/Java_* /opt/hostedtoolcache/PyPy /opt/hostedtoolcache/Ruby /opt/az /usr/local/aws-cli /usr/lib/google-cloud-sdk /usr/local/share/vcpkg /usr/local/julia*
+          df -ih .
+          echo "MATHLIB_CACHE_DIR=$RUNNER_TEMP/mathlib-downloads" >> "$GITHUB_ENV"
+          free -h
+          df -h .
+      - name: Reuse successful receipts or restore the original build
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$RUNNER_TEMP/recover_checks.py" select
+      - uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865
+        if: steps.source.outputs.verify == 'true'
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Resolve locked dependencies
+        if: steps.source.outputs.verify == 'true'
+        run: |
+          set -euo pipefail
+          lake env true
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          python3 "$V/check_release.py" packages
+          df -h .
+      - name: Restore the pinned objects and set up independent checkers
+        if: steps.source.outputs.verify == 'true'
+        run: |
+          set -euo pipefail
+          case "$GROUP_NAME" in check-01|check-03|check-04) ;; *) exit 1 ;; esac
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test -n "$RUNNER_TEMP"
+          test ! -L "$RUNNER_TEMP/objects.tar.zst"
+          df -h . "$RUNNER_TEMP"
+          df -ih . "$RUNNER_TEMP"
+          if (( $(df -Pm . | awk 'END {print $4}') < 97280 )); then
+            echo "Available disk is below the previous extraction footprint. Continuing with the pinned archive."
+          fi
+          tar --zstd -xf "$RUNNER_TEMP/objects.tar.zst"
+          rm -- "$RUNNER_TEMP/objects.tar.zst"
+          df -h . "$RUNNER_TEMP"
+          df -i . "$RUNNER_TEMP"
+          lake exe cache get Mathlib
+          lake exe cache clean!
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          python3 "$V/check_release.py" packages
+          df -h .
+          python3 "$V/setup_tools.py" --checkouts "$RUNNER_TEMP/tools" --output tmp/setup
+      - name: Verify the failed scope without recompiling
+        if: steps.source.outputs.verify == 'true'
+        run: |
+          set -euo pipefail
+          ulimit -s 65536
+          python3 "$RUNNER_TEMP/recover_checks.py" reserve
+          python3 "$RUNNER_TEMP/recover_checks.py" isolate
+      - name: Preserve resource measurements
+        if: always()
+        run: |
+          if [[ -f tmp/resources.log && -d tmp/checks ]]; then cp tmp/resources.log tmp/checks/; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: ${{ matrix.shard }}
+          overwrite: true
+          path: |
+            tmp/checks/*.json
+            tmp/checks/*.log
+          if-no-files-found: error
+          retention-days: 30
+
+  complete:
+    name: Require complete recovery
+    needs: recover
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.BUILD_COMMIT }}
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: check-*
+          path: tmp/receipts
+      - name: Match all planned scopes against the original verification plan
+        run: |
+          test "$(git rev-parse HEAD)" = "$BUILD_COMMIT"
+          python3 "$V/check_release.py" finish --receipts tmp/receipts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-${{ env.BUILD_COMMIT }}
+          path: tmp/evidence/completed.json
+          retention-days: 60
+          if-no-files-found: error
