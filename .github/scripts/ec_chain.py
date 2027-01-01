@@ -105,6 +105,34 @@ def checked_base2(get):
             and a['size_in_bytes']==11129660 and not a['expired'] and a['workflow_run']['id']==INTERRUPTED_RUN
             and a['workflow_run']['head_sha']==INTERRUPTED,'Unexpected base-2 artifact')
 
+LOST_HEAD='86fce8ac111a75f70dde5bf2f1e6c39a86376e0d'
+LOST_RUN=53199792692
+LOST_JOB=164744062589
+
+def verify_transfer_failure(get):
+    path=f'runs/{LOST_RUN}'
+    r=get(path)
+    require(r['id']==LOST_RUN and r['head_sha']==LOST_HEAD and r['run_attempt']==1
+            and r['path']==WF and r['head_branch']=='main' and r['event']=='workflow_dispatch'
+            and r['repository']['full_name']==r['head_repository']['full_name']==old.REPO
+            and r['status']=='completed' and r['conclusion']=='failure','Changed interrupted download')
+    rows=get(path+'/jobs?per_page=100')
+    jobs={j['name']:j for j in rows['jobs']}
+    require(set(jobs)==(set(FAMILIES)-INHERITED-{'base-2'})|LABELS|{'complete'}
+            and len(jobs)==len(rows['jobs'])==rows['total_count'] and jobs['base-3']['id']==LOST_JOB
+            and all(j['head_sha']==LOST_HEAD and j['run_attempt']==1 and j['run_id']==LOST_RUN and
+                j['conclusion']==('failure' if k=='base-3' else 'skipped') for k,j in jobs.items()),
+            'A later stage may have already finished')
+    steps={s['number']:s for s in jobs['base-3']['steps']}
+    require(all(steps[n]['conclusion']=='success' for n in range(1,7))
+            and steps[7]['name'].startswith('Run actions/download-artifact@')
+            and steps[7]['status']=='in_progress' and steps[7]['conclusion'] is None
+            and all(steps[n]['status']=='pending' for n in range(8,13))
+            and get(path+'/artifacts?per_page=100')['total_count']==0
+            and any(s['annotation_level']=='failure' and 'hosted runner lost communication' in s['message']
+                    for s in get(f'check-runs/{LOST_JOB}/annotations?per_page=100')),
+            'Not a lost runner during the first download')
+
 def gate():
     e=os.environ
     sha=e['GITHUB_SHA']
@@ -112,22 +140,26 @@ def gate():
     def git(*a):return sp.check_output(['git',*a],text=True).strip()
     require(e['GITHUB_REPOSITORY']==old.REPO and e['GITHUB_REF']=='refs/heads/main'
         and e['GITHUB_EVENT_NAME']=='workflow_dispatch' and e['GITHUB_RUN_ATTEMPT']=='1'
-        and git('rev-parse','HEAD')==sha and git('rev-parse','HEAD^')==INTERRUPTED and git('rev-parse','HEAD~2')==PREVIOUS
-        and git('rev-parse','HEAD~3')==LAST
-        and git('rev-parse','HEAD~4')==old.BUILD and REQUEST not in INHERITED|{'base-2'}
+        and git('rev-parse','HEAD')==sha and git('rev-parse','HEAD^')==LOST_HEAD and git('rev-parse','HEAD~2')==INTERRUPTED and git('rev-parse','HEAD~3')==PREVIOUS
+        and git('rev-parse','HEAD~4')==LAST
+        and git('rev-parse','HEAD~5')==old.BUILD and REQUEST not in INHERITED|{'base-2'}
         and GROUP in LABELS|{'base'} and set(JOBS)==LABELS,'Unexpected scope or repository')
     files=[WF]+['.github/scripts/'+n for n in ('ec_chain.py','ec-chain.json','ReplayDelta.lean')]
     require(git('diff','--name-status',LAST,PREVIOUS).splitlines()==['A\t'+n for n in sorted(files)],'Unexpected source change')
     files.remove('.github/scripts/ec-chain.json')
-    require(git('diff','--name-status',PREVIOUS,sha).splitlines()==['M\t'+n for n in sorted(files)],'Unexpected repair')
+    require(git('diff','--name-status',PREVIOUS,LOST_HEAD).splitlines()==['M\t'+n for n in sorted(files)],'Unexpected repair')
     require(git('diff','--name-status',PREVIOUS,INTERRUPTED).splitlines()==['M\t'+n for n in sorted(files)]
-            and git('diff','--name-status',INTERRUPTED,sha).splitlines()==['M\t'+n for n in sorted(files)],
+            and git('diff','--name-status',INTERRUPTED,LOST_HEAD).splitlines()==['M\t'+n for n in sorted(files)],
             'Unexpected changes to proof inputs')
+    require(git('diff','--name-status',LOST_HEAD,sha).splitlines()==
+            ['A\t.github/scripts/ec_bundle.py','M\t.github/scripts/ec_chain.py','M\t'+WF],
+            'Unexpected changes to the certified verifier')
+    verify_transfer_failure(old.get)
     previous(old.get)
     checked_base2(old.get)
     runs=old.get('workflows/continue-kernel.yml/runs?per_page=100')
-    require(len(runs['workflow_runs'])==runs['total_count']==3 and
-        {(str(r['id']),r['head_sha']) for r in runs['workflow_runs']}=={(rid,sha),(str(PRIOR_RUN),PREVIOUS),(str(INTERRUPTED_RUN),INTERRUPTED)},
+    require(len(runs['workflow_runs'])==runs['total_count']==4 and
+        {(str(r['id']),r['head_sha']) for r in runs['workflow_runs']}=={(rid,sha),(str(PRIOR_RUN),PREVIOUS),(str(INTERRUPTED_RUN),INTERRUPTED),(str(LOST_RUN),LOST_HEAD)},
         'Unexpected additional dispatch')
     original(old.get)
     write_json(ROOTS,FAMILIES[FAMILY]['roots'])
