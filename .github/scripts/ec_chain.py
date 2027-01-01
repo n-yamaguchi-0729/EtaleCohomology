@@ -57,6 +57,29 @@ def original(get):
                 and not a['expired'] and a['workflow_run']['head_sha']==LAST and a['workflow_run']['id']==RECOVERY,
                 'Unknown previous proof artifact')
 
+PREVIOUS='a8d24ff788adbae017d4badc697f8b1a0ad3ff1b'
+PRIOR_RUN=53112085416
+INHERITED={'base-seed','base-math','base-1'}
+CHECKPOINT='6c94881b3e4ddb36608c4669e314cb9c431f6c6b1dae5de62d41ff81bf350711'
+INVENTORY='f6c9a4977bc6e6f74846375d268fa1e031a5e1d76bd6f4057b969669a0a5557f'
+
+def previous(get):
+    path=f'runs/{PRIOR_RUN}'
+    r=get(path)
+    require(r['id']==PRIOR_RUN and r['run_attempt']==1 and r['head_sha']==PREVIOUS and r['head_branch']=='main'
+        and r['path']==WF and r['event']=='workflow_dispatch' and r['status']=='completed' and r['conclusion']=='failure'
+        and r['repository']['full_name']==r['head_repository']['full_name']==old.REPO,'Changed kernel attempt')
+    rows=get(path+'/jobs?per_page=100')
+    jobs={j['name']:j for j in rows['jobs']}
+    ids={'base-seed':164468072732,'base-math':164473944877,'base-1':164481322447,'base-2':164503927810}
+    require(set(jobs)==set(FAMILIES)|LABELS|{'complete'} and len(jobs)==rows['total_count']==len(rows['jobs'])
+        and all(jobs[k]['id']==v for k,v in ids.items()) and all(j['head_sha']==PREVIOUS and j['run_id']==PRIOR_RUN
+        and j['conclusion']==('success' if k in INHERITED else 'failure' if k=='base-2' else 'skipped')
+        for k,j in jobs.items()),'Changed predecessor results')
+    a,=[a for a in get(path+'/artifacts?per_page=100')['artifacts'] if a['name']=='base-1']
+    require(a['id']==18395211565 and a['digest']=='sha256:42ae7b5c23cd94429fbf1087af9f415d3db983bb46f19ce59d0e083e7e5a8e1e' and not a['expired']
+            and a['workflow_run']['id']==PRIOR_RUN and a['workflow_run']['head_sha']==PREVIOUS,'Unexpected base-1')
+
 def gate():
     e=os.environ
     sha=e['GITHUB_SHA']
@@ -64,17 +87,22 @@ def gate():
     def git(*a):return sp.check_output(['git',*a],text=True).strip()
     require(e['GITHUB_REPOSITORY']==old.REPO and e['GITHUB_REF']=='refs/heads/main'
         and e['GITHUB_EVENT_NAME']=='workflow_dispatch' and e['GITHUB_RUN_ATTEMPT']=='1'
-        and git('rev-parse','HEAD')==sha and git('rev-parse','HEAD^')==LAST and git('rev-parse','HEAD~2')==old.BUILD
+        and git('rev-parse','HEAD')==sha and git('rev-parse','HEAD^')==PREVIOUS and git('rev-parse','HEAD~2')==LAST
+        and git('rev-parse','HEAD~3')==old.BUILD and REQUEST not in INHERITED
         and GROUP in LABELS|{'base'} and set(JOBS)==LABELS,'Unexpected scope or repository')
     files=[WF]+['.github/scripts/'+n for n in ('ec_chain.py','ec-chain.json','ReplayDelta.lean')]
-    require(git('diff','--name-status',LAST,sha).splitlines()==['A\t'+n for n in sorted(files)],'Unexpected source change')
+    require(git('diff','--name-status',LAST,PREVIOUS).splitlines()==['A\t'+n for n in sorted(files)],'Unexpected source change')
+    files.remove('.github/scripts/ec-chain.json')
+    require(git('diff','--name-status',PREVIOUS,sha).splitlines()==['M\t'+n for n in sorted(files)],'Unexpected repair')
+    previous(old.get)
     runs=old.get('workflows/continue-kernel.yml/runs?per_page=100')
-    require(len(runs['workflow_runs'])==runs['total_count']==1 and str(runs['workflow_runs'][0]['id'])==rid
-        and runs['workflow_runs'][0]['head_sha']==sha,'Unexpected second dispatch')
+    require(len(runs['workflow_runs'])==runs['total_count']==2 and
+        {(str(r['id']),r['head_sha']) for r in runs['workflow_runs']}=={(rid,sha),(str(PRIOR_RUN),PREVIOUS)},
+        'Unexpected additional dispatch')
     original(old.get)
     write_json(ROOTS,FAMILIES[FAMILY]['roots'])
     if NEED:write_json(SEED,FAMILIES[NEED]['roots'])
-    write_json(TEMP/'producer.json',dict(group=GROUP,run=rid,rev=sha,base=rid if NEED else '',proof=''))
+    write_json(TEMP/'producer.json',dict(group=GROUP,run=rid,rev=sha,base=str(PRIOR_RUN) if NEED in INHERITED else rid,proof=''))
     if GROUP!='base':
         aid,checksum,_=TABLE['receipts'][GROUP]
         download(f'artifacts/{aid}/zip',checksum,HOME)
@@ -222,14 +250,19 @@ def result(path,roots,objects,base=None):
             finish['checkedSafe']>variants and n==finish['checkedSafe']+safe-variants+
             inventory['unsafe_skipped_count']+inventory['partial_skipped_count'],'Incomplete replay')
     seen=inherited
-    markers=[]; changed=[]
+    markers=[]; changed=[]; alpha=[]
     for line in path.read_text().splitlines():
         if line.startswith('REPLAY_BATCH '):
             match=re.fullmatch(r'REPLAY_BATCH [0-9]+-[0-9]+ last=.+ checked=(\d+)/(\d+) next=(\d+)',line)
             require(match and int(match[1])==seen and int(match[2])==n and int(match[3])>0,'Missing batch')
             seen+=int(match[3])
+        elif line.startswith('REPLAY_ALPHA '): alpha.append(line.replace('REPLAY_ALPHA ','REPLAY_VARIANT ',1))
         elif line.startswith('REPLAY_VARIANT '): changed.append(line)
         elif line.startswith('REPLAY_COMPLETE '): markers.append(line)
+    require(len(alpha)==len(set(alpha)) and set(alpha)<=set(changed),'Missing alpha variant body')
+    if roots==FAMILIES['base-2']['roots']:
+        require(hashlib.sha256(json.dumps(inventory,sort_keys=True).encode()).hexdigest()==INVENTORY,
+                'Different base-2 inventory')
     require(len(changed)==len(set(changed))==variants,'Missing variant proof')
     require(seen==n and markers==[f'REPLAY_COMPLETE {n}/{n}'],'Missing completion')
     return finish
@@ -240,6 +273,13 @@ def bound_parent(child,parent_objects):
             'Parent objects differ from this scope')
 
 def lineage(path,label,who,producer):
+    if label in INHERITED:
+        require(producer==str(PRIOR_RUN) and (label!='base-1' or digest(path/'certificate.json')==CHECKPOINT),
+                'Changed inherited certificate')
+        who=dict(who,revision=PREVIOUS,driver='e9192604cfecd208ec569a351b14d2bfefe4fa24451ba0f9e2e50e0fc4567acc',
+                 worker='b7450564c4b942085e3be75f64aeeb3ce76babc11e701a86b284da2de0e6ffb4')
+    else:
+        require(producer==read_json(TEMP/'producer.json')['run'],'Unexpected producer')
     cert=read_json(path/'certificate.json')
     roots=FAMILIES[label]['roots']
     key=hashlib.sha256((json.dumps(roots,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
