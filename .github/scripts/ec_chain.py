@@ -80,6 +80,31 @@ def previous(get):
     require(a['id']==18395211565 and a['digest']=='sha256:42ae7b5c23cd94429fbf1087af9f415d3db983bb46f19ce59d0e083e7e5a8e1e' and not a['expired']
             and a['workflow_run']['id']==PRIOR_RUN and a['workflow_run']['head_sha']==PREVIOUS,'Unexpected base-1')
 
+INTERRUPTED='18ebf5300428f15afb20dae03cf01c5dd2958077'
+INTERRUPTED_RUN=53130777856
+CERTIFIED_2='68b0a374004a4d6e3da756fd0137b063ee3d50ac82e01defcf647dafa32d87fa'
+
+def checked_base2(get):
+    path=f'runs/{INTERRUPTED_RUN}'
+    r=get(path)
+    require(r['id']==INTERRUPTED_RUN and r['run_attempt']==1 and r['head_sha']==INTERRUPTED
+            and r['path']==WF and r['head_branch']=='main' and r['event']=='workflow_dispatch'
+            and r['status']=='completed' and r['conclusion']=='cancelled'
+            and r['repository']['full_name']==r['head_repository']['full_name']==old.REPO,'Unexpected timeout')
+    rows=get(path+'/jobs?per_page=100')
+    jobs={j['name']:j for j in rows['jobs']}
+    require(set(jobs)==(set(FAMILIES)-INHERITED)|LABELS|{'complete'}
+            and len(jobs)==len(rows['jobs'])==rows['total_count'] and jobs['base-2']['id']==164526577665
+            and jobs['base-3']['id']==164583311517 and all(j['head_sha']==INTERRUPTED
+            and j['run_id']==INTERRUPTED_RUN and j['run_attempt']==1
+            and j['conclusion']=={'base-2':'success','base-3':'cancelled'}.get(k,'skipped')
+            for k,j in jobs.items()) and any(s['name']=='Check the next import closure'
+            and s['conclusion']=='cancelled' for s in jobs['base-3']['steps']),'Different interruption')
+    a,=[a for a in get(path+'/artifacts?per_page=100')['artifacts'] if a['name']=='base-2']
+    require(a['id']==18405406697 and a['digest']=='sha256:43c493af3cbf10fc926fecadd002bb9fcae92bfea9749174683fce761a7b9c3a'
+            and a['size_in_bytes']==11129660 and not a['expired'] and a['workflow_run']['id']==INTERRUPTED_RUN
+            and a['workflow_run']['head_sha']==INTERRUPTED,'Unexpected base-2 artifact')
+
 def gate():
     e=os.environ
     sha=e['GITHUB_SHA']
@@ -87,22 +112,27 @@ def gate():
     def git(*a):return sp.check_output(['git',*a],text=True).strip()
     require(e['GITHUB_REPOSITORY']==old.REPO and e['GITHUB_REF']=='refs/heads/main'
         and e['GITHUB_EVENT_NAME']=='workflow_dispatch' and e['GITHUB_RUN_ATTEMPT']=='1'
-        and git('rev-parse','HEAD')==sha and git('rev-parse','HEAD^')==PREVIOUS and git('rev-parse','HEAD~2')==LAST
-        and git('rev-parse','HEAD~3')==old.BUILD and REQUEST not in INHERITED
+        and git('rev-parse','HEAD')==sha and git('rev-parse','HEAD^')==INTERRUPTED and git('rev-parse','HEAD~2')==PREVIOUS
+        and git('rev-parse','HEAD~3')==LAST
+        and git('rev-parse','HEAD~4')==old.BUILD and REQUEST not in INHERITED|{'base-2'}
         and GROUP in LABELS|{'base'} and set(JOBS)==LABELS,'Unexpected scope or repository')
     files=[WF]+['.github/scripts/'+n for n in ('ec_chain.py','ec-chain.json','ReplayDelta.lean')]
     require(git('diff','--name-status',LAST,PREVIOUS).splitlines()==['A\t'+n for n in sorted(files)],'Unexpected source change')
     files.remove('.github/scripts/ec-chain.json')
     require(git('diff','--name-status',PREVIOUS,sha).splitlines()==['M\t'+n for n in sorted(files)],'Unexpected repair')
+    require(git('diff','--name-status',PREVIOUS,INTERRUPTED).splitlines()==['M\t'+n for n in sorted(files)]
+            and git('diff','--name-status',INTERRUPTED,sha).splitlines()==['M\t'+n for n in sorted(files)],
+            'Unexpected changes to proof inputs')
     previous(old.get)
+    checked_base2(old.get)
     runs=old.get('workflows/continue-kernel.yml/runs?per_page=100')
-    require(len(runs['workflow_runs'])==runs['total_count']==2 and
-        {(str(r['id']),r['head_sha']) for r in runs['workflow_runs']}=={(rid,sha),(str(PRIOR_RUN),PREVIOUS)},
+    require(len(runs['workflow_runs'])==runs['total_count']==3 and
+        {(str(r['id']),r['head_sha']) for r in runs['workflow_runs']}=={(rid,sha),(str(PRIOR_RUN),PREVIOUS),(str(INTERRUPTED_RUN),INTERRUPTED)},
         'Unexpected additional dispatch')
     original(old.get)
     write_json(ROOTS,FAMILIES[FAMILY]['roots'])
     if NEED:write_json(SEED,FAMILIES[NEED]['roots'])
-    write_json(TEMP/'producer.json',dict(group=GROUP,run=rid,rev=sha,base=str(PRIOR_RUN) if NEED in INHERITED else rid,proof=''))
+    write_json(TEMP/'producer.json',dict(group=GROUP,run=rid,rev=sha,base=str(INTERRUPTED_RUN) if NEED=='base-2' else rid,proof=''))
     if GROUP!='base':
         aid,checksum,_=TABLE['receipts'][GROUP]
         download(f'artifacts/{aid}/zip',checksum,HOME)
@@ -278,6 +308,11 @@ def lineage(path,label,who,producer):
                 'Changed inherited certificate')
         who=dict(who,revision=PREVIOUS,driver='e9192604cfecd208ec569a351b14d2bfefe4fa24451ba0f9e2e50e0fc4567acc',
                  worker='b7450564c4b942085e3be75f64aeeb3ce76babc11e701a86b284da2de0e6ffb4')
+    elif label=='base-2':
+        require(producer==str(INTERRUPTED_RUN) and digest(path/'certificate.json')==CERTIFIED_2,
+                'Changed base-2 certificate')
+        who=dict(who,revision=INTERRUPTED,driver='a23003226a8418adc7afd5940b722b5bc5e7e9d1213cd68829d278e97285cbdb',
+                 worker='571eaf1d619aa9dc74cd39fe322cb8b221bef2fd2e4843f05f19fd96c59af2d4')
     else:
         require(producer==read_json(TEMP/'producer.json')['run'],'Unexpected producer')
     cert=read_json(path/'certificate.json')
@@ -301,6 +336,46 @@ def lineage(path,label,who,producer):
             'Common replay coverage changed')
     return cert
 
+def thrashing(samples):
+    if len(samples)<21:return False
+    rows=samples[-21:]
+    marker=rows[-1]['progress']
+    if not marker.startswith('REPLAY_BATCH '):return False
+    for row in rows:
+        pressure=re.search(r'full avg10=([0-9.]+)',row['pressure'])
+        if row['phase']!='base' or row['progress']!=marker or row['swap'] < 22*1024**3 or not pressure:
+            return False
+        if float(pressure[1])<20:return False
+    from datetime import datetime
+    delta=[(datetime.fromisoformat(b['utc'])-datetime.fromisoformat(a['utc'])).total_seconds()
+           for a,b in zip(rows,rows[1:])]
+    return min(delta)>=44 and max(delta)<90 and sum(delta)>=900
+
+def checked_base_process(command,stream):
+    import json, signal, os
+    with sp.Popen(command,stdout=stream,start_new_session=True) as proc:
+        try:
+            while True:
+                try:
+                    rc=proc.wait(timeout=45)
+                    if rc:raise sp.CalledProcessError(rc,command)
+                    return
+                except sp.TimeoutExpired:pass
+                records=Path('tmp/measurements.log').read_text().splitlines()
+                if len(records)<21:continue
+                try:samples=[json.loads(s) for s in records[-21:]]
+                except json.JSONDecodeError:continue
+                if thrashing(samples) and proc.poll() is None:
+                    raise RuntimeError('No completed replay batch for 15 minutes under sustained swap pressure: '+str(samples[-1]))
+        finally:
+            if proc.poll() is None:
+                os.killpg(proc.pid,signal.SIGTERM)
+                try:proc.wait(timeout=15)
+                except sp.TimeoutExpired:
+                    os.killpg(proc.pid,signal.SIGKILL)
+                    proc.wait()
+
+
 def certify():
     BASE.mkdir(parents=True)
     roots=read_json(ROOTS)
@@ -317,8 +392,8 @@ def certify():
     if prior:bound_parent(before,prior['objects'])
     log=BASE/'kernel.log'
     with log.open('x') as stream:
-        sp.run(['lake','env','lean','-j1','-s65536','-DautoImplicit=false','--run',
-                str(DRIVER),arg,*roots],stdout=stream,check=True)
+        checked_base_process(['lake','env','lean','-j1','-s65536','-DautoImplicit=false','--run',
+                str(DRIVER),arg,*roots],stream)
     summary=result(log,roots,before,prior['summary'] if prior else None)
     require(before==attest(roots,'common-after') and who==identity(),'Base inputs changed')
     if prior:
